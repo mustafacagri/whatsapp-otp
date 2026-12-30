@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d">
+  <title id="t">How a code travels</title>
+  <desc id="d">The visitor asks your app for a code. whatsapp-otp, inside your app, sends it through Meta to WhatsApp on the visitor's phone. The visitor types it on your site and the package confirms the number.</desc>
+  <style>
+    :root { --ink:#14201c; --muted:#5c6965; --line:#d5dcd9; --card:#ffffff; --brand:#0f8a6d; --soft:#e2f4ee; --warn:#8a5a00; --bad:#b3261e }
+    @media (prefers-color-scheme: dark) { :root { --ink:#e8efec; --muted:#9aa8a3; --line:#38433f; --card:#171c1a; --brand:#2bb594; --soft:#14302a; --warn:#f0b849; --bad:#ff8a80 } }
+    text { fill: var(--ink); font: 15px system-ui, -apple-system, "Segoe UI", sans-serif }
+    .t { font-weight: 650; font-size: 17px } .s { fill: var(--muted); font-size: 13px } .m { text-anchor: middle }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5 } .in { fill: var(--soft); stroke: var(--brand); stroke-width: 1.5 }
+    .w { fill: none; stroke: var(--line); stroke-width: 2 } .n { fill: var(--brand) } .nt { fill: var(--card); font-size: 12px; font-weight: 700; text-anchor: middle }
+    .dot { fill: var(--brand); opacity: 0 }
+   
+    @media (prefers-reduced-motion: no-preference) {
+      .a { animation: a 10s linear infinite } @keyframes a { 0%,0% { opacity:0; transform:none } 2% { opacity:1; transform:none } 16% { opacity:1; transform:translate(150px,0px) } 18%,100% { opacity:0; transform:translate(150px,0px) } }
+      .b { animation: b 10s linear infinite } @keyframes b { 0%,20% { opacity:0; transform:none } 22% { opacity:1; transform:none } 36% { opacity:1; transform:translate(150px,0px) } 38%,100% { opacity:0; transform:translate(150px,0px) } }
+      .c { animation: c 10s linear infinite } @keyframes c { 0%,40% { opacity:0; transform:none } 42% { opacity:1; transform:none } 56% { opacity:1; transform:translate(0px,110px) } 58%,100% { opacity:0; transform:translate(0px,110px) } }
+      .d { animation: d 10s linear infinite } @keyframes d { 0%,60% { opacity:0; transform:none } 62% { opacity:1; transform:none } 76% { opacity:1; transform:translate(-690px,0px) } 78%,100% { opacity:0; transform:translate(-690px,0px) } }
+      .e { animation: e 10s linear infinite } @keyframes e { 0%,80% { opacity:0; transform:none } 82% { opacity:1; transform:none } 96% { opacity:1; transform:translate(0px,-110px) } 98%,100% { opacity:0; transform:translate(0px,-110px) } }
+    }
+  </style>
+  <path class="w" d="M210 150H360M610 150H760M850 205V315M850 315H160M160 315V205"/>
+  <rect class="card" x="40" y="95" width="170" height="110" rx="14"/><text class="t m" x="125" y="145">Visitor</text><text class="s m" x="125" y="168">on your site</text>
+  <rect class="card" x="360" y="30" width="250" height="220" rx="16"/><text class="t m" x="485" y="60">Your Node.js app</text>
+  <rect class="in" x="380" y="78" width="210" height="152" rx="12"/><text class="t m" x="485" y="108">whatsapp-otp</text>
+  <text class="s m" x="485" y="134">makes and checks the code</text><text class="s m" x="485" y="156">limits abuse and cost</text><text class="s m" x="485" y="178">shows the dashboard</text><text class="s m" x="485" y="208">records in one SQLite file</text>
+  <rect class="card" x="760" y="95" width="180" height="110" rx="14"/><text class="t m" x="850" y="145">Meta</text><text class="s m" x="850" y="168">official Cloud API</text>
+  <rect class="card" x="755" y="282" width="190" height="66" rx="14"/><text class="t m" x="850" y="321">WhatsApp</text>
+  <circle class="n" cx="285" cy="150" r="11"/><text class="nt" x="285" y="154.5">1</text>
+  <text class="s m" x="285" y="128">start()</text>
+  <circle class="n" cx="685" cy="150" r="11"/><text class="nt" x="685" y="154.5">2</text>
+  <text class="s m" x="685" y="128">sends</text>
+  <circle class="n" cx="850" cy="243" r="11"/><text class="nt" x="850" y="247.5">3</text>
+  <text class="s" x="870" y="247">delivers</text>
+  <circle class="n" cx="480" cy="315" r="11"/><text class="nt" x="480" y="319.5">4</text>
+  <text class="s m" x="480" y="345">the visitor types the code on your site</text>
+  <circle class="n" cx="160" cy="260" r="11"/><text class="nt" x="160" y="264.5">5</text>
+  <text class="s" x="180" y="264">check() proves the number</text>
+  <circle class="dot a" cx="210" cy="150" r="7"/>
+  <circle class="dot b" cx="610" cy="150" r="7"/>
+  <circle class="dot c" cx="850" cy="205" r="7"/>
+  <circle class="dot d" cx="850" cy="315" r="7"/>
+  <circle class="dot e" cx="160" cy="315" r="7"/>
+</svg>

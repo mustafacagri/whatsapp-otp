@@ -1,0 +1,9 @@
+node_modules
+dist/
+.yarn/
+*.tgz
+.env
+.env.*
+*.sqlite*
+data/
+coverage/

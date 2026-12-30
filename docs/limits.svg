@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">What the limits stop</title>
+  <desc id="d">Requests pass four limits before anything is sent: country, number, visitor and day. Real visitors get through to WhatsApp. A script that asks again and again is stopped, and what is stopped costs nothing.</desc>
+  <style>
+    :root { --ink:#14201c; --muted:#5c6965; --line:#d5dcd9; --card:#ffffff; --brand:#0f8a6d; --soft:#e2f4ee; --warn:#8a5a00; --bad:#b3261e }
+    @media (prefers-color-scheme: dark) { :root { --ink:#e8efec; --muted:#9aa8a3; --line:#38433f; --card:#171c1a; --brand:#2bb594; --soft:#14302a; --warn:#f0b849; --bad:#ff8a80 } }
+    text { fill: var(--ink); font: 15px system-ui, -apple-system, "Segoe UI", sans-serif }
+    .t { font-weight: 650; font-size: 17px } .s { fill: var(--muted); font-size: 13px } .m { text-anchor: middle }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5 } .in { fill: var(--soft); stroke: var(--brand); stroke-width: 1.5 }
+    .w { fill: none; stroke: var(--line); stroke-width: 2 } .gate { stroke: var(--brand); stroke-width: 3; stroke-linecap: round }
+    .good { fill: var(--brand) } .evil { fill: var(--bad) } .move { display: none } .dot { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .move { display: inline } .still { display: none }
+      .p0{offset-path:path("M150 92H830");animation:pass 9s -9s linear infinite}
+      .p1{offset-path:path("M150 92H830");animation:pass 9s -6s linear infinite}
+      .p2{offset-path:path("M150 92H830");animation:pass 9s -3s linear infinite}
+      @keyframes pass{0%{offset-distance:0%;opacity:0}3%{opacity:1}32.22%{opacity:1}33.33%,100%{offset-distance:100%;opacity:0}32.78%{offset-distance:100%}}
+      .b0{offset-path:path("M150 188H700Q740 188 760 150T830 104");animation:pass 9s -9.00s linear infinite}
+      .b1{offset-path:path("M150 188H700Q740 188 760 150T830 104");animation:pass 9s -8.25s linear infinite}
+      .b2{offset-path:path("M150 188H588Q580.0 176 572 220V262");animation:fall 9s -7.50s linear infinite}
+      .b3{offset-path:path("M150 188H588Q571.0 176 554 220V262");animation:fall 9s -6.75s linear infinite}
+      .b4{offset-path:path("M150 188H588Q575.0 176 562 220V262");animation:fall 9s -6.00s linear infinite}
+      .b5{offset-path:path("M150 188H588Q566.0 176 544 220V262");animation:fall 9s -5.25s linear infinite}
+      .b6{offset-path:path("M150 188H588Q580.0 176 572 220V262");animation:fall 9s -4.50s linear infinite}
+      .b7{offset-path:path("M150 188H588Q571.0 176 554 220V262");animation:fall 9s -3.75s linear infinite}
+      .b8{offset-path:path("M150 188H588Q575.0 176 562 220V262");animation:fall 9s -3.00s linear infinite}
+      .b9{offset-path:path("M150 188H588Q566.0 176 544 220V262");animation:fall 9s -2.25s linear infinite}
+      .b10{offset-path:path("M150 188H588Q580.0 176 572 220V262");animation:fall 9s -1.50s linear infinite}
+      .b11{offset-path:path("M150 188H588Q571.0 176 554 220V262");animation:fall 9s -0.75s linear infinite}
+      @keyframes fall{0%{offset-distance:0%;opacity:0}2%{opacity:1}21.11%{offset-distance:84%;opacity:1}27.78%,100%{offset-distance:100%;opacity:0}}
+      .gate3{animation:hit .75s -0.35s infinite}@keyframes hit{0%{stroke:var(--bad);stroke-width:5}60%,100%{stroke:var(--brand);stroke-width:3}}
+    }
+  </style>
+  <path class="w" d="M150 92H830M150 188H588"/>
+  <path class="gate" d="M300 60V220"/><text class="t m" x="300" y="28">Country</text><text class="s m" x="300" y="47">only those you allow</text>
+  <path class="gate" d="M450 60V220"/><text class="t m" x="450" y="28">Number</text><text class="s m" x="450" y="47">5 an hour</text>
+  <path class="gate gate3" d="M600 60V220"/><text class="t m" x="600" y="28">Visitor</text><text class="s m" x="600" y="47">20 an hour</text>
+  <path class="gate" d="M750 60V220"/><text class="t m" x="750" y="28">Day</text><text class="s m" x="750" y="47">your own ceiling</text>
+  <g class="still"><circle class="good" cx="250" cy="92" r="7"/><circle class="good" cx="520" cy="92" r="7"/><circle class="good" cx="690" cy="92" r="7"/><circle class="evil" cx="200" cy="188" r="7"/><circle class="evil" cx="240" cy="188" r="7"/><circle class="evil" cx="280" cy="188" r="7"/><circle class="evil" cx="330" cy="188" r="7"/><circle class="evil" cx="370" cy="188" r="7"/><circle class="evil" cx="410" cy="188" r="7"/><circle class="evil" cx="480" cy="188" r="7"/><circle class="evil" cx="520" cy="188" r="7"/><circle class="evil" cx="560" cy="188" r="7"/><circle class="evil" cx="566" cy="226" r="7"/><circle class="evil" cx="548" cy="250" r="7"/><circle class="evil" cx="580" cy="256" r="7"/></g>
+  <g class="move"><circle class="dot good p0" r="7"/><circle class="dot good p1" r="7"/><circle class="dot good p2" r="7"/><circle class="dot evil b0" r="7"/><circle class="dot evil b1" r="7"/><circle class="dot evil b2" r="7"/><circle class="dot evil b3" r="7"/><circle class="dot evil b4" r="7"/><circle class="dot evil b5" r="7"/><circle class="dot evil b6" r="7"/><circle class="dot evil b7" r="7"/><circle class="dot evil b8" r="7"/><circle class="dot evil b9" r="7"/><circle class="dot evil b10" r="7"/><circle class="dot evil b11" r="7"/></g>
+  <rect class="card" x="20" y="60" width="130" height="64" rx="14"/><text class="t m" x="85" y="98">Visitors</text>
+  <rect class="card" x="20" y="156" width="130" height="64" rx="14"/><text class="t m" x="85" y="194">A script</text>
+  <rect class="in" x="830" y="56" width="112" height="72" rx="14"/><text class="t m" x="886" y="88">Sent</text><text class="s m" x="886" y="109">you pay Meta</text>
+  <text class="s m" x="566" y="286">stopped: no message, no cost</text>
+</svg>

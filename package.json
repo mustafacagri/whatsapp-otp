@@ -1,0 +1,110 @@
+{
+  "name": "whatsapp-otp",
+  "version": "1.0.0",
+  "description": "WhatsApp phone verification that runs inside your Node.js app: official Cloud API, built-in storage, abuse limits and an optional dashboard. No extra service.",
+  "keywords": [
+    "whatsapp",
+    "otp",
+    "phone-verification",
+    "phone-number",
+    "verification-code",
+    "authentication",
+    "login",
+    "passwordless",
+    "whatsapp-cloud-api",
+    "2fa",
+    "verify",
+    "dashboard"
+  ],
+  "license": "MIT AND OFL-1.1",
+  "homepage": "https://github.com/mustafacagri/whatsapp-otp#readme",
+  "bugs": "https://github.com/mustafacagri/whatsapp-otp/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mustafacagri/whatsapp-otp.git"
+  },
+  "author": "Mustafa Çağrı Güven",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "files": [
+    "dist",
+    "docs/*.md",
+    "examples/express/*.js",
+    "examples/express/*.json",
+    "examples/express/*.md",
+    "CHANGELOG.md",
+    "LICENSE-FONT.txt",
+    "SECURITY.md"
+  ],
+  "bin": "dist/cli.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./send": {
+      "types": "./dist/send.d.ts",
+      "default": "./dist/send.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node --eval \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepack": "yarn format:check && yarn typecheck && yarn lint && yarn coverage && yarn build",
+    "lint": "eslint . --max-warnings 0",
+    "coverage": "vitest run --coverage",
+    "check:package": "archive=$(npm pack --ignore-scripts --silent) && publint $archive --strict && attw $archive --profile esm-only"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@types/node": "^24",
+    "@vitest/coverage-v8": "^5.1.0",
+    "ai-quality-gate": "^1.1.0",
+    "eslint": "^9.39.5",
+    "fast-check": "^5.0.1",
+    "prettier": "^3",
+    "publint": "^0.3.25",
+    "typescript": "5.9.3",
+    "vite": "^8",
+    "vitest": "^5.1.0"
+  },
+  "prettier": {
+    "printWidth": 120,
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "none",
+    "bracketSameLine": true,
+    "arrowParens": "avoid",
+    "htmlWhitespaceSensitivity": "ignore",
+    "overrides": [
+      {
+        "files": "*.md",
+        "options": {
+          "proseWrap": "always"
+        }
+      }
+    ]
+  },
+  "packageManager": "yarn@4.19.0",
+  "resolutions": {
+    "typescript": "5.9.3"
+  }
+}

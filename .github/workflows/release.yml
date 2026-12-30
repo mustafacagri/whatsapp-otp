@@ -1,0 +1,32 @@
+name: Release
+
+# Publishes a version tag. npm knows this workflow as the package's trusted publisher, so there is no token to steal.
+on:
+  push:
+    tags: ['v*', '!v*-*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag is the version
+        run: test "$GITHUB_REF_NAME" = "v$(node --print "require('./package.json').version")"
+      - run: npm install --global corepack && corepack enable
+      - run: yarn install --immutable
+
+      # `prepack` runs every other check first. What was checked is what gets published.
+      - run: yarn prepack && yarn check:package
+      - run: npm publish ./whatsapp-otp-*.tgz --provenance

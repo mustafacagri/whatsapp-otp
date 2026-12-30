@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: ['24.15.0', '24', '26']
+        include:
+          - { os: macos-latest, node: '26' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --global corepack && corepack enable
+      - run: yarn install --immutable
+      - run: yarn format:check
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn coverage
+      - run: yarn build
+      - run: yarn check:package
+
+      # What people install, not what the repository holds. `check:package` has packed it.
+      - name: Use the packed package
+        run: |
+          mkdir "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP/site"
+          npm init --yes > /dev/null
+          npm install "$GITHUB_WORKSPACE"/whatsapp-otp-*.tgz
+          ./node_modules/.bin/whatsapp-otp --version
+          node --input-type=module --eval "
+            for (const entry of ['', '/node', '/send', '/testing']) await import('whatsapp-otp' + entry)
+          "
+          printf "import { createWhatsAppOtp } from 'whatsapp-otp'\nimport { createSender } from 'whatsapp-otp/send'\nexport const used = [createWhatsAppOtp, createSender]\n" > check-types.mts
+          printf '{"compilerOptions":{"target":"ES2023","module":"NodeNext","moduleResolution":"NodeNext","strict":true,"skipLibCheck":false,"noEmit":true},"include":["check-types.mts"]}\n' > tsconfig.json
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" -p tsconfig.json
+
+      # It starts a server with more than a year of data, so it touches most of the package.
+      - name: Open the demo
+        run: |
+          cd "$RUNNER_TEMP/site"
+          ./node_modules/.bin/whatsapp-otp demo &
+          trap "kill $!" EXIT
+          curl --silent --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:4321/ \
+            | grep --quiet 'Demo: everything runs on this computer'
