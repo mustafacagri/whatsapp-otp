@@ -1,0 +1,45 @@
+{
+  "url": "https://graph.facebook.com/v27.0/100/messages",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer access-token-of-the-tests",
+    "content-type": "application/json"
+  },
+  "body": {
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "+905321234567",
+    "type": "template",
+    "template": {
+      "name": "login_code",
+      "language": {
+        "code": "tr"
+      },
+      "components": [
+        {
+          "type": "body",
+          "parameters": [
+            {
+              "type": "text",
+              "text": "123456"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "sub_type": "url",
+          "index": "0",
+          "parameters": [
+            {
+              "type": "text",
+              "text": "123456"
+            }
+          ]
+        }
+      ]
+    },
+    "biz_opaque_callback_data": "own-id"
+  },
+  "redirect": "manual",
+  "signal": null
+}

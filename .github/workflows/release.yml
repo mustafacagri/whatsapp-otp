@@ -1,0 +1,51 @@
+name: Release
+
+# Publishes a version tag on npm, then announces it on GitHub. npm knows this workflow as the package's trusted publisher, so there is no token to steal.
+on:
+  push:
+    tags: ['v*', '!v*-*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag is the version
+        run: test "$GITHUB_REF_NAME" = "v$(node --print "require('./package.json').version")"
+      - run: npm install --global corepack && corepack enable
+      - run: yarn install --immutable
+
+      # `prepack` runs every other check first. What was checked is what gets published.
+      - run: yarn prepack && yarn check:package
+      - name: Publish, unless npm has this version already
+        run: npm view "whatsapp-otp-kit@${GITHUB_REF_NAME#v}" version 2> /dev/null | grep . || npm publish ./whatsapp-otp-kit-*.tgz --provenance
+
+  announce:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the notes of this version from the changelog
+        run: |
+          awk -v heading="## ${GITHUB_REF_NAME#v}" '$0 == heading { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep --quiet . notes.md
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
